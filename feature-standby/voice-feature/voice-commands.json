@@ -1,0 +1,209 @@
+{
+  "voiceCommands": [
+    {
+      "command": "POWER",
+      "description": "Power On/Off",
+      "keywords": ["power", "turn on", "turn off", "on", "off", "power on", "power off", "switch on", "switch off"],
+      "category": "power"
+    },
+    {
+      "command": "VOLUMEUP",
+      "description": "Volume Up",
+      "keywords": ["volume up", "louder", "increase volume", "turn up", "volume higher", "make louder"],
+      "category": "volume"
+    },
+    {
+      "command": "VOLUMEDOWN",
+      "description": "Volume Down",
+      "keywords": ["volume down", "quieter", "decrease volume", "turn down", "volume lower", "make quieter"],
+      "category": "volume"
+    },
+    {
+      "command": "MUTE",
+      "description": "Mute/Unmute",
+      "keywords": ["mute", "silence", "unmute", "sound off", "sound on", "quiet"],
+      "category": "volume"
+    },
+    {
+      "command": "CHANNELUP",
+      "description": "Channel Up",
+      "keywords": ["channel up", "next channel", "up channel", "next", "channel next"],
+      "category": "channel"
+    },
+    {
+      "command": "CHANNELDOWN",
+      "description": "Channel Down",
+      "keywords": ["channel down", "previous channel", "down channel", "previous", "channel previous"],
+      "category": "channel"
+    },
+    {
+      "command": "UP",
+      "description": "Navigate Up",
+      "keywords": ["up", "navigate up", "move up", "go up"],
+      "category": "navigation"
+    },
+    {
+      "command": "DOWN",
+      "description": "Navigate Down",
+      "keywords": ["down", "navigate down", "move down", "go down"],
+      "category": "navigation"
+    },
+    {
+      "command": "LEFT",
+      "description": "Navigate Left",
+      "keywords": ["left", "navigate left", "move left", "go left"],
+      "category": "navigation"
+    },
+    {
+      "command": "RIGHT",
+      "description": "Navigate Right",
+      "keywords": ["right", "navigate right", "move right", "go right"],
+      "category": "navigation"
+    },
+    {
+      "command": "OK",
+      "description": "OK/Select",
+      "keywords": ["ok", "select", "enter", "confirm", "choose", "pick"],
+      "category": "navigation"
+    },
+    {
+      "command": "BACK",
+      "description": "Back",
+      "keywords": ["back", "return", "go back", "previous", "cancel"],
+      "category": "navigation"
+    },
+    {
+      "command": "HOME",
+      "description": "Home",
+      "keywords": ["home", "main menu", "home screen", "main screen", "dashboard"],
+      "category": "menu"
+    },
+    {
+      "command": "MENU",
+      "description": "Menu",
+      "keywords": ["menu", "options", "settings", "configuration"],
+      "category": "menu"
+    },
+    {
+      "command": "INPUT",
+      "description": "Input Source",
+      "keywords": ["input", "source", "change input", "switch input", "input source"],
+      "category": "input"
+    },
+    {
+      "command": "NETFLIX",
+      "description": "Launch Netflix",
+      "keywords": ["netflix", "open netflix", "launch netflix", "start netflix"],
+      "category": "menu"
+    },
+    {
+      "command": "YOUTUBE",
+      "description": "Launch YouTube",
+      "keywords": ["youtube", "open youtube", "launch youtube", "start youtube"],
+      "category": "menu"
+    },
+    {
+      "command": "AMAZON",
+      "description": "Launch Amazon Prime",
+      "keywords": ["amazon", "prime", "amazon prime", "open amazon", "launch amazon"],
+      "category": "menu"
+    },
+    {
+      "command": "DISNEY",
+      "description": "Launch Disney+",
+      "keywords": ["disney", "disney plus", "disney+", "open disney", "launch disney"],
+      "category": "menu"
+    },
+    {
+      "command": "HULU",
+      "description": "Launch Hulu",
+      "keywords": ["hulu", "open hulu", "launch hulu", "start hulu"],
+      "category": "menu"
+    },
+    {
+      "command": "SPOTIFY",
+      "description": "Launch Spotify",
+      "keywords": ["spotify", "open spotify", "launch spotify", "start spotify", "music"],
+      "category": "menu"
+    },
+    {
+      "command": "RED",
+      "description": "Red Button",
+      "keywords": ["red", "red button", "red key"],
+      "category": "navigation"
+    },
+    {
+      "command": "GREEN",
+      "description": "Green Button",
+      "keywords": ["green", "green button", "green key"],
+      "category": "navigation"
+    },
+    {
+      "command": "YELLOW",
+      "description": "Yellow Button",
+      "keywords": ["yellow", "yellow button", "yellow key"],
+      "category": "navigation"
+    },
+    {
+      "command": "BLUE",
+      "description": "Blue Button",
+      "keywords": ["blue", "blue button", "blue key"],
+      "category": "navigation"
+    }
+  ],
+  "settings": {
+    "defaultLanguage": "en-US",
+    "supportedLanguages": [
+      "en-US",
+      "en-GB",
+      "es-ES",
+      "es-MX",
+      "fr-FR",
+      "de-DE",
+      "it-IT",
+      "pt-BR",
+      "ja-JP",
+      "ko-KR",
+      "zh-CN",
+      "zh-TW"
+    ],
+    "defaultSettings": {
+      "continuous": false,
+      "interimResults": false,
+      "maxAlternatives": 1,
+      "timeout": 10000
+    }
+  },
+  "categories": {
+    "power": {
+      "name": "Power Control",
+      "description": "Commands for turning the TV on and off",
+      "icon": "🔌"
+    },
+    "volume": {
+      "name": "Volume Control",
+      "description": "Commands for adjusting volume and muting",
+      "icon": "🔊"
+    },
+    "navigation": {
+      "name": "Navigation",
+      "description": "Commands for navigating menus and selecting items",
+      "icon": "🧭"
+    },
+    "channel": {
+      "name": "Channel Control",
+      "description": "Commands for changing TV channels",
+      "icon": "📺"
+    },
+    "menu": {
+      "name": "Menu & Apps",
+      "description": "Commands for accessing menus and launching apps",
+      "icon": "🏠"
+    },
+    "input": {
+      "name": "Input Source",
+      "description": "Commands for changing input sources",
+      "icon": "📡"
+    }
+  }
+}

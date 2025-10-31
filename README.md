@@ -1,97 +1,350 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# LG Remote App
 
-# Getting Started
+A modern React Native application for controlling LG Smart TVs with advanced features including voice commands, multiple TV support, and persistent connections.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## ⚡ Quick Start
 
-## Step 1: Start Metro
+Get the app running in 3 simple steps:
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
+### Windows
+```bash
+git clone <repository-url>
+cd LGRemoteApp
+setup.bat
 npm start
-
-# OR using Yarn
-yarn start
+# In a new terminal: npm run android
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+### Linux/Mac
+```bash
+git clone <repository-url>
+cd LGRemoteApp
+chmod +x setup.sh build.sh  # Make scripts executable
+./setup.sh
+npm start
+# In a new terminal: npm run android
 ```
 
-### iOS
+**That's it!** The setup script will:
+- ✅ Check all prerequisites (Node.js, Android SDK)
+- ✅ Install all dependencies
+- ✅ Verify your development environment
+- ✅ Prepare the project for development
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+> **Note**: Make sure you have [Node.js](https://nodejs.org/) (v18+) and [Android Studio](https://developer.android.com/studio) installed before running the setup script.
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## 🚀 Features
 
-```sh
-bundle install
+- **Universal TV Control**: Support for both ROAP and WebSocket protocols
+- **Multiple TV Management**: Add, save, and switch between multiple LG TVs
+- **Persistent Connections**: Auto-reconnect to last used TV on app restart
+- **Voice Commands**: Speech recognition for hands-free TV control
+- **Volume Control**: Dedicated volume slider and mute functionality
+- **Input Source Management**: Switch between different TV input sources
+- **Offline Mode**: Queue commands when TV is unreachable
+- **Modern UI**: Clean, intuitive interface with haptic feedback
+- **D-Pad Navigation**: Precise directional control with geometric alignment
+
+## 📱 Screenshots
+
+The app features a clean, modern interface with:
+- Connection status indicator
+- TV selection and management
+- D-pad navigation controls
+- Number pad for channel input
+- Volume and input source controls
+- Voice command integration
+
+## 📦 Detailed Installation
+
+### Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js** (v18 or higher) - [Download](https://nodejs.org/)
+- **npm** (comes with Node.js) or **yarn**
+- **Android Studio** - [Download](https://developer.android.com/studio)
+- **Java Development Kit (JDK)** (JDK 11 or higher)
+- **Android SDK** (API level 21 or higher)
+
+### Installation Steps
+
+#### Option 1: Automated Setup (Recommended)
+
+**Windows:**
+```bash
+git clone <repository-url>
+cd LGRemoteApp
+setup.bat
 ```
 
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
+**Linux/Mac:**
+```bash
+git clone <repository-url>
+cd LGRemoteApp
+chmod +x setup.sh
+./setup.sh
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+The setup script will automatically:
+1. Check Node.js installation
+2. Install npm dependencies
+3. Verify Android Studio and Gradle setup
+4. Prepare your development environment
 
-```sh
-# Using npm
-npm run ios
+#### Option 2: Manual Setup
 
-# OR using Yarn
-yarn ios
+1. **Clone the Repository**
+   ```bash
+   git clone <repository-url>
+   cd LGRemoteApp
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Android Setup** (Optional - prepares Gradle)
+   ```bash
+   cd android
+   ./gradlew clean
+   cd ..
+   ```
+
+### Running the App
+
+1. **Start Metro Bundler** (in one terminal)
+   ```bash
+   npm start
+   ```
+
+2. **Run on Android** (in another terminal)
+   ```bash
+   npm run android
+   ```
+
+   Or use the single command:
+   ```bash
+   npm run android
+   ```
+   (This will start Metro automatically if not running)
+
+## 🔧 Building APK
+
+### Using Build Scripts (Recommended)
+
+**Windows:**
+```bash
+build.bat
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+**Linux/Mac:**
+```bash
+chmod +x build.sh
+./build.sh
+```
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+The build script will:
+- Clean previous builds
+- Install dependencies
+- Build the release APK
+- Show the APK location and size
 
-## Step 3: Modify your app
+### Manual Build
 
-Now that you have successfully run the app, let's make changes!
+**Debug Build:**
+```bash
+cd android
+./gradlew assembleDebug
+```
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+**Release Build:**
+```bash
+cd android
+./gradlew assembleRelease
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+**Output Location:**
+- Debug: `android/app/build/outputs/apk/debug/app-debug.apk`
+- Release: `android/app/build/outputs/apk/release/app-release.apk`
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+**Install APK on Device:**
+```bash
+adb install -r android/app/build/outputs/apk/release/app-release.apk
+```
 
-## Congratulations! :tada:
+## 📋 Usage
 
-You've successfully run and modified your React Native App. :partying_face:
+### Adding a TV
+1. Open the app
+2. Tap "Select TV" or "Add New TV"
+3. Enter TV name and IP address
+4. Tap "Add TV"
 
-### Now what?
+### Pairing with TV
+1. Select your TV from the list
+2. A pairing code will appear on your TV screen
+3. Enter the code in the app
+4. Tap "Pair TV"
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Using Voice Commands
+1. Tap the voice button (🎙️)
+2. Speak your command clearly
+3. The app will execute the command automatically
 
-# Troubleshooting
+### Supported Voice Commands
+- "Power on/off"
+- "Volume up/down"
+- "Channel up/down"
+- "Mute"
+- "Home"
+- "Back"
+- "Menu"
+- "Input"
+- And many more...
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+## 🏗️ Project Structure
 
-# Learn More
+```
+LGRemoteApp/
+├── android/                 # Android-specific code
+├── ios/                     # iOS-specific code
+├── src/
+│   ├── components/          # Reusable UI components
+│   │   ├── DPad.tsx        # Directional pad component
+│   │   └── RemoteButton.tsx # Remote button component
+│   ├── screens/            # App screens
+│   │   ├── TVRemoteScreen.tsx # Main remote screen
+│   │   └── SettingsScreen.tsx # Settings screen
+│   ├── services/           # Business logic services
+│   │   ├── ConnectionManager.ts # Connection management
+│   │   ├── StorageService.ts    # Persistent storage
+│   │   ├── TVController.ts      # TV communication
+│   │   ├── TVManager.ts         # TV management
+│   │   ├── VoiceService.ts      # Voice commands
+│   │   └── VolumeService.ts     # Volume control
+│   ├── types/              # TypeScript type definitions
+│   │   └── index.ts
+│   └── utils/              # Utility functions
+├── assets/                 # Images and static assets
+├── feature-standby/        # Future features (voice, etc.)
+├── App.tsx                 # Main app component
+├── package.json           # Dependencies and scripts
+└── README.md              # This file
+```
 
-To learn more about React Native, take a look at the following resources:
+## 🔌 TV Compatibility
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+### Supported Protocols
+- **ROAP (HTTP)**: Older LG TVs (2012-2018)
+- **WebSocket**: Modern LG TVs (2019+)
+
+### Network Requirements
+- TV and phone must be on the same Wi-Fi network
+- TV must have "LG Connect Apps" enabled
+- Some TVs may require "Mobile TV On" to be enabled
+
+## 🎯 Key Features Explained
+
+### Persistent Storage
+- TV configurations are saved automatically
+- Pairing codes are stored securely
+- App remembers last connected TV
+- Auto-reconnection on app restart
+
+### Connection Management
+- Automatic retry logic for failed connections
+- Offline mode for queued commands
+- Heartbeat monitoring for connection health
+- Background/foreground state handling
+
+### Voice Integration
+- Real-time speech recognition
+- Predefined command mapping
+- Visual and haptic feedback
+- Error handling and fallbacks
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+**App won't connect to TV:**
+- Ensure TV and phone are on same Wi-Fi
+- Check TV IP address is correct
+- Verify "LG Connect Apps" is enabled on TV
+- Try restarting both TV and app
+
+**Voice commands not working:**
+- Grant microphone permissions
+- Check internet connection
+- Ensure quiet environment
+- Try speaking clearly and slowly
+
+**App crashes on startup:**
+- Clear app data and cache
+- Reinstall the app
+- Check device compatibility
+- Update to latest version
+
+### Debug Mode
+Enable debug logging by setting `__DEV__ = true` in the code.
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🙏 Acknowledgments
+
+- React Native community for the excellent framework
+- LG for the TV control protocols
+- Contributors and testers
+
+## 📞 Support
+
+For support, please open an issue on GitHub or contact the development team.
+
+## ✅ First Time Setup Checklist
+
+After cloning the repository, ensure you have:
+
+- [ ] **Node.js v18+** installed ([Download](https://nodejs.org/))
+- [ ] **Android Studio** installed with Android SDK ([Download](https://developer.android.com/studio))
+- [ ] **Java JDK 11+** installed (usually comes with Android Studio)
+- [ ] **Android device** connected via USB (with USB debugging enabled) OR **Android Emulator** running
+- [ ] Your **device/emulator** is on the **same Wi-Fi network** as your LG TV
+
+### Verification Commands
+
+```bash
+# Check Node.js
+node --version  # Should be v18.0.0 or higher
+
+# Check npm
+npm --version
+
+# Check Android SDK (after Android Studio setup)
+adb devices  # Should show your connected device
+```
+
+## 🎯 What to Expect After Setup
+
+Once you run the setup script and start the app:
+
+1. ✅ All dependencies will be installed
+2. ✅ Gradle will be configured for Android builds
+3. ✅ Metro bundler will start successfully
+4. ✅ App will compile and launch on your device/emulator
+5. ✅ You can immediately start adding and pairing with LG TVs
+
+---
+
+**Made with ❤️ for LG Smart TV users**

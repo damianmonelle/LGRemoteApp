@@ -1,0 +1,23 @@
+<!-- Add these permissions to your existing Info.plist for iOS -->
+
+<!-- Microphone usage description -->
+<key>NSMicrophoneUsageDescription</key>
+<string>LG Remote needs access to your microphone to recognize voice commands for controlling your TV.</string>
+
+<!-- Speech recognition usage description -->
+<key>NSSpeechRecognitionUsageDescription</key>
+<string>LG Remote uses speech recognition to convert your voice commands into TV control actions.</string>
+
+<!-- Optional: Audio session category for better voice recognition -->
+<key>UIBackgroundModes</key>
+<array>
+    <string>audio</string>
+</array>
+
+<!-- Optional: Audio session category -->
+<key>AVAudioSessionCategory</key>
+<string>AVAudioSessionCategoryPlayAndRecord</string>
+
+<!-- Optional: Audio session mode -->
+<key>AVAudioSessionMode</key>
+<string>AVAudioSessionModeDefault</string>
